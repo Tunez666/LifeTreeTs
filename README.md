@@ -31,7 +31,7 @@ Requirements: Docker Engine and Docker Compose.
    cp .env.example .env
    ```
 
-3. Set a strong, unique value for `JWT_SECRET` in `.env`. The database URL below is configured for the PostgreSQL service in Compose.
+3. Set unique local values for `POSTGRES_PASSWORD`, the matching password in `DATABASE_URL`, and `JWT_SECRET`.
 4. Start the application:
 
    ```bash
@@ -57,7 +57,8 @@ Create `.env` from `.env.example`. Never commit your local `.env` file or real c
 
 | Variable | Purpose |
 |---|---|
-| `DATABASE_URL` | PostgreSQL connection string |
+| `POSTGRES_DB`, `POSTGRES_USER`, `POSTGRES_PASSWORD` | PostgreSQL container configuration |
+| `DATABASE_URL` | PostgreSQL connection string used by Prisma |
 | `JWT_SECRET` | Secret used to sign JWTs |
 
 ## Project structure
