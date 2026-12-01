@@ -1,13 +1,24 @@
-FROM node:24-alpine
+FROM node:24-bookworm-slim
 
 WORKDIR /app
 
+# Устанавливаем зависимости backend
 COPY backend/package*.json ./
-
 RUN npm ci
 
-COPY backend/ .
+# Копируем исходный код
+COPY backend/ ./
+
+# Генерируем Prisma Client
+RUN npx prisma generate
+
+# Собираем NestJS
+RUN npm run build
+
+# Production-режим
+ENV NODE_ENV=production
 
 EXPOSE 3000
 
-CMD ["npm", "run", "start:dev"]
+# Запускаем собранное приложение
+CMD ["npm", "run", "start:prod"]
