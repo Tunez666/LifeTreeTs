@@ -7,6 +7,7 @@ import {
 import { PrismaService } from '../prisma/prisma.service';
 import { CreateTaskDto } from './dto/createTask.dto';
 import { EditTaskDto } from './dto/editTask.dto';
+import { UpdateTaskStatusDto } from './dto/update-task-status.dto';
 
 @Injectable()
 export class TasksService {
@@ -161,6 +162,38 @@ export class TasksService {
     return {
       message: 'Задача успешно удалена',
       id: dropTask.id,
+    };
+  }
+
+  async updateTaskStatus(taskId: number, userId: number, dto: UpdateTaskStatusDto) {
+    const task = await this.prisma.task.findFirst({
+      where: {
+        id: taskId,
+        workspace: {
+          is: {
+            userId: userId,
+          },
+        },
+      },
+    });
+
+    if (!task) {
+      throw new NotFoundException('Задача не найдена');
+    }
+
+    const updateTask = await this.prisma.task.update({
+      where: {
+        id: taskId,
+      },
+      data: {
+        status: dto.status,
+      },
+    });
+
+    return {
+      message: 'Статус задачи успешно обновлен',
+      id: updateTask.id,
+      status: updateTask.status,
     };
   }
 
